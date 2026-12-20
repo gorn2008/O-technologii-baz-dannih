@@ -1,0 +1,62 @@
+Нужно использовать матрицы!
+Данные базы данных хранятся в .json файлах, например для таблицы cars
+cars
+id brand model
+1  vw    passat
+2  vw    touran
+
+json файлы будут следующими:
+cars.row1.json {"id":1,"brand":vw,"model":"passat"},
+cars.row2.json {"id":2,"brand":vw,"model":"touran"}.
+
+Для операций SELECT, INSERT, UPDATE, DELETE
+нужно загрузить в двумерный массив данные из .json файлов,
+а затем воспользоваться вспомогательным двумерным массивом (матрицей),
+который хранит следующие данные (на примере указанной выше таблицы cars):
+для INSERT:
+1 1 1 1
+1 0 0 0
+1 0 0 0
+для DELETE: 
+0 0 0 1
+0 0 0 1
+1 1 1 1
+В области нулей происходит сравнение с 1(единицей из столбца(для DELETE строки))
+данных из таблицы.
+При необходимости нужно использовать вспомогательные матрицы,
+и в любом случае применить 3 теоремы (возможно со следствиями)
+из курса матричного анализа БГУ. В курсе матричного анализа
+они расположены одна в середине и две в конце курса.
+
+
+
+
+You must use matrices!
+Database data is stored in .json files; for example, for a table named `cars`:
+cars
+id brand model
+1  vw    passat
+2  vw    touran
+
+The .json files would look like this:
+cars.row1.json {"id":1,"brand":"vw","model":"passat"},
+cars.row2.json {"id":2,"brand":"vw","model":"touran"}.
+
+For SELECT, INSERT, UPDATE, and DELETE operations,
+you need to load the data from the .json files into a two-dimensional array,
+and then utilize an auxiliary two-dimensional array (a matrix)
+that stores specific data (using the aforementioned `cars` table as an example):
+for INSERT:
+1 1 1 1
+1 0 0 0
+1 0 0 0
+for DELETE:
+0 0 0 1
+0 0 0 1
+1 1 1 1
+In the areas containing zeros, the data from the table is compared against a 1
+(a one from a specific column—or, in the case of DELETE, from a specific row).
+Where necessary, you should employ auxiliary matrices,
+and in all cases, you must apply three theorems (along with their potential corollaries)
+from the BSU (Belarusian State University) Matrix Analysis course. In that course,
+these theorems are positioned such that one appears in the middle, and two appear at the end.
