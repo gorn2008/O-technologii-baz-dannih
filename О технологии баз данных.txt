@@ -54,6 +54,7 @@ SELECT brand FROM cars две (так как в этом запросе толь
 1 1 1 
 1 1 1 
 , размер которой соответствует размерности ASCII матрицы.
+Затем надо будет заполнить ее 0 и 1 (единица если в ней есть две 1 подряд).
 
 Еще нужна матрица со столбцами из обоих матриц - ASCII и с зарезервированными словами SQL. Всего нужно 7 матриц.
 Для работы с ней в дальнейшем потребуется матрица
@@ -121,6 +122,7 @@ Working with the ASCII matrix requires the following matrix:
 1 1 1
 1 1 1
 — its dimensions correspond to those of the ASCII matrix.
+This matrix must then be populated with 0s and 1s (a 1 is placed if the sequence contains two consecutive 1s).
 
 Additionally, a matrix is ​​needed that incorporates columns from both the ASCII matrix and the matrix of SQL reserved words. In total, seven matrices are required.
 For subsequent operations, the following matrix will be needed:
