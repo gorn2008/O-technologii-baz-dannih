@@ -1,5 +1,5 @@
 Нужно использовать матрицы!
-Данные базы данных хранятся в .json файлах, например для таблицы cars:
+Данные базы данных хранятся в .json файлах, например для таблицы cars
 cars
 id brand model
 1  vw    passat
@@ -21,15 +21,49 @@ cars.row2.json {"id":2,"brand":vw,"model":"touran"}.
 0 0 0 1
 0 0 0 1
 1 1 1 1
-В области нулей происходит сравнение с 1 (единицей из столбца(для DELETE строки))
-данных из таблицы. Также, для обработки нужной операции, используется матрица
-со столбцами, являющимися символами ASCII.
+В области нулей происходит сравнение с 1(единицей из столбца(для DELETE строки))
+данных из таблицы. Если равно 1 то результат 1, иначе 0, то есть для INSERT 
+результат:
+1 1 1 1 
+1 1 0 0 
+1 0 0 0 
+Также для обработки нужной операции используется матрица
+со столбцами являющимися символами ASCII.
 При необходимости нужно использовать вспомогательные матрицы,
 и в любом случае применить 3 теоремы (возможно со следствиями)
 из курса матричного анализа БГУ. В курсе матричного анализа
 они расположены одна в середине и две в конце курса.
 
+Также нужна вспомогательная матрица, столбцами которой являются зарезервированные 
+слова SQL (например SELECT, FROM, GROUP BY и т.д.), а строк в которой для запроса
+SELECT brand FROM cars две (так как в этом запросе только два слова относятся к зарезервированным
+словам SQL). При этом нужно назвать слова этой матрице в определенном правильном порядке(
+возможно для операций LEFT JOIN, RIGHT JOIN, INNER JOIN и FULL JOIN он свой для каждой из этих 4 операций).
+Затем для обработки запроса нужна будет следующая матрица
+0 0 0 1 1
+0 0 0 1 1 
+0 0 0 1 1
+0 0 0 1 1
+, при этом ее размер видимо соответствует размерности матрицы с зарезервированными словами SQL. Затем надо будет
+заполнить ее 0 и 1 (единица если в ней есть две 1 подряд).
 
+Для работы с ASCII матрицей нужна матрица
+0 0 0 
+0 0 0
+0 0 0 
+1 1 1 
+1 1 1 
+, размер которой соответствует размерности ASCII матрицы.
+
+Еще нужна матрица со столбцами из обоих матриц - ASCII и с зарезервированными словами SQL. Всего нужно 7 матриц.
+Для работы с ней в дальнейшем потребуется матрица
+0 0 1
+0 1 0
+1 0 0.
+Сначала в первой из двух матриц идут либо все ASCII столбцы а затем все SQL столбцы, либо сначала все SQL 
+столбцы, а затем все ASCII столбцы.
+
+Для ASCII матрицы количество строк равно количеству символов (chars) в самой длинной строке исходной таблицы (в нашем случае 9).
 
 
 You must use matrices!
@@ -44,9 +78,9 @@ cars.row1.json {"id":1,"brand":"vw","model":"passat"},
 cars.row2.json {"id":2,"brand":"vw","model":"touran"}.
 
 For SELECT, INSERT, UPDATE, and DELETE operations,
-you must load the data from the .json files into a two-dimensional array,
+you need to load the data from the .json files into a two-dimensional array,
 and then utilize an auxiliary two-dimensional array (a matrix)
-that stores the following data (using the aforementioned `cars` table as an example):
+that stores specific data (using the aforementioned `cars` table as an example):
 for INSERT:
 1 1 1 1
 1 0 0 0
@@ -55,9 +89,44 @@ for DELETE:
 0 0 0 1
 0 0 0 1
 1 1 1 1
-In the areas containing zeros, the table data is compared against a 1 (a one from a column—or, in the case of DELETE, from a row). 
-Additionally, to process the required operation, a matrix is ​​used in which the columns correspond to ASCII characters.
-Where necessary, you should employ auxiliary matrices,
-and in all cases, you must apply three theorems (along with their potential corollaries)
-from the BSU (Belarusian State University) Matrix Analysis course. In that course,
-these theorems are positioned such that one appears in the middle, and two appear at the end.
+In the areas containing zeros, the table data is compared against a 1 (a one from a column—or, in the case of DELETE, from a row).
+If the value equals 1, the result is 1; otherwise, it is 0. Thus, for INSERT,
+the result is:
+1 1 1 1
+1 1 0 0
+1 0 0 0
+Additionally, to process a given operation, a matrix is ​​used
+where the columns represent ASCII characters.
+Where necessary, auxiliary matrices should be employed;
+in any case, you must apply three theorems (along with their potential corollaries)
+from the BSU (Belarusian State University) Matrix Analysis course.
+In that course, these theorems are positioned such that one appears in the middle,
+and two appear at the end of the curriculum.
+
+You also need an auxiliary matrix where the columns consist of
+SQL reserved words (e.g., SELECT, FROM, GROUP BY, etc.). For the query
+`SELECT brand FROM cars`, this matrix would have two rows
+(since only two words in this query are SQL reserved words). In this context, the terms within this matrix must be specified in a particular, correct order (it is possible that this order differs for each of the four operations: `LEFT JOIN`, `RIGHT JOIN`, `INNER JOIN`, and `FULL JOIN`).
+Next, to process the query, the following matrix is ​​required:
+0 0 0 1 1
+0 0 0 1 1
+0 0 0 1 1
+0 0 0 1 1
+— its dimensions should correspond to those of the matrix containing the SQL reserved words. This matrix must then be populated with 0s and 1s (a 1 is placed if the sequence contains two consecutive 1s).
+
+Working with the ASCII matrix requires the following matrix:
+0 0 0
+0 0 0
+0 0 0
+1 1 1
+1 1 1
+— its dimensions correspond to those of the ASCII matrix.
+
+Additionally, a matrix is ​​needed that incorporates columns from both the ASCII matrix and the matrix of SQL reserved words. In total, seven matrices are required.
+For subsequent operations, the following matrix will be needed:
+0 0 1
+0 1 0
+1 0 0.
+In the first of the two combined matrices, either all ASCII columns appear first followed by all SQL columns, or all SQL columns appear first followed by all ASCII columns.
+
+For the ASCII matrix, the number of rows is equal to the number of characters in the longest string found in the source table (in our case, 9).
